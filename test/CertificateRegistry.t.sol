@@ -89,11 +89,11 @@ contract CertificateRegistryTest is TestBase {
         vm.prank(issuer);
         registry.issueCertificate(certId, "Nguyen Van A", "Solidity");
 
-        uint256 revokeTime = 1_800_000_000;
+        uint64 revokeTime = 1_800_000_000;
         vm.warp(revokeTime);
 
         vm.expectEmit(true, true, false, true);
-        emit CertificateRevoked(certId, issuer, uint64(revokeTime));
+        emit CertificateRevoked(certId, issuer, revokeTime);
 
         vm.prank(issuer);
         registry.revokeCertificate(certId);
