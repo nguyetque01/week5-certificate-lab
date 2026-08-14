@@ -54,8 +54,8 @@ contract CertificateRegistry is Owned, ICertificateRegistry {
         string calldata studentName,
         string calldata courseName
     ) external override onlyIssuer {
-        require(studentName.length > 0, "Student name required");
-        require(courseName.length > 0, "Course name required");
+        require(bytes(studentName).length > 0, "Student name required");
+        require(bytes(courseName).length > 0, "Course name required");
 
         if (certificates[id].issuer != address(0)) {
             revert CertificateAlreadyExists(id);
